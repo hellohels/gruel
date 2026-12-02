@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#fdf1ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gruel">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Gruel</title>
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fdf1ec;
+    --card: #fffaf7;
+    --ink: #1b1f3b;
+    --ink-soft: #6a6b86;
+    --line: #f0d9d0;
+    --line-soft: #f7e6df;
+    --leaf: #d92f17;
+    --leaf-dark: #a81f0c;
+    --leaf-soft: #fde3dc;
+    --brioche-soft: #ffd1e1;
+    --brioche-ink: #7a1240;
+    --star: #2447d6;
+    --danger: #b3123a;
+    --danger-soft: #fde6ea;
+    --accent: #d92f17;
+    --standing-line: #f5a9c4;
+    --overlay: rgba(27,31,59,0.55);
+    --bar: rgba(255,250,247,0.96);
+    --radius: 16px;
+    --tabbar-h: 64px;
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-body: 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  [hidden] { display: none !important; }
+  html { -webkit-text-size-adjust: 100%; color-scheme: light; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 28px);
+  }
+  #app { max-width: 560px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 6px) 16px 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; scroll-behavior: auto !important; }
+  }
+
+  /* Header */
+  .top { display: flex; align-items: baseline; gap: 10px; padding: 12px 2px 14px; }
+  .wordmark { font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1; }
+  .tagline { font-family: var(--font-body); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; color: var(--ink-soft); }
+  .tagline b { font-weight: 700; font-size: inherit; color: var(--accent); }
+  .tut-card p b { font-weight: inherit; color: var(--accent); }
+
+  /* Cards and type */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 0 rgba(58, 42, 26, 0.04);
+  }
+  .card-title {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin: 0 0 12px;
+  }
+  .sub-title { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+  .hint { font-size: 13.5px; color: var(--ink-soft); margin: 8px 0 0; }
+  .warn { color: var(--danger); font-weight: 600; }
+  .soft-warn { color: var(--brioche-ink); }
+  .status { font-size: 13.5px; margin: 10px 0 0; color: var(--leaf-dark); }
+  .status.error { color: var(--danger); }
+
+  /* Fields and buttons */
+  .field {
+    width: 100%;
+    min-height: 48px;
+    padding: 10px 14px;
+    font: inherit;
+    font-size: 16px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  select.field { background-image: linear-gradient(45deg, transparent 50%, var(--ink-soft) 50%), linear-gradient(135deg, var(--ink-soft) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 15px) 50%; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
+  .field:focus { outline: none; border-color: var(--leaf); box-shadow: 0 0 0 3px var(--leaf-soft); }
+  .field.qty { width: 110px; flex: none; }
+  textarea.field { resize: vertical; min-height: 110px; font-family: var(--font-mono); font-size: 14px; }
+
+  .btn {
+    min-height: 48px;
+    padding: 0 22px;
+    border-radius: 12px;
+    border: 1.5px solid var(--leaf);
+    background: var(--leaf);
+    color: #fff;
+    font: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: filter .15s;
+  }
+  .btn:active { filter: brightness(0.9); }
+  .btn.secondary { background: #fff; color: var(--ink); border-color: var(--line); }
+  .btn.small { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
+  .btn:disabled { opacity: 0.45; cursor: default; }
+  .btn.armed { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .btn-text {
+    min-height: 44px;
+    padding: 0 6px;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--leaf-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .btn-text.danger { color: var(--danger); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+  .add-line { display: flex; gap: 8px; align-items: stretch; }
+  .add-line .btn { flex: none; }
+  button:focus-visible, .field:focus-visible, .tab-btn:focus-visible, label:focus-within { outline: 2px solid var(--leaf); outline-offset: 2px; }
+
+  /* Pills */
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    min-height: 44px;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 22px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .pill.any { border-style: dashed; }
+  .pill[aria-pressed="true"], .pill.on { background: var(--leaf); border-color: var(--leaf); color: #fff; font-weight: 600; }
+  .pill[disabled] { opacity: 0.4; cursor: default; }
+  .detail-row { display: flex; gap: 8px; align-items: center; margin-top: 12px; flex-wrap: wrap; }
+
+  /* Picker */
+  .picker { margin-top: 2px; }
+  .variants { margin-top: 12px; display: grid; gap: 8px; }
+  .variant { display: grid; gap: 4px; font-size: 13px; color: var(--ink-soft); }
+  .check-line { display: flex; align-items: center; gap: 12px; min-height: 48px; margin-top: 8px; font-size: 15px; cursor: pointer; }
+  .check-line input { width: 24px; height: 24px; accent-color: var(--leaf); margin: 0; flex: none; }
+  .rank-list { list-style: none; margin: 4px 0 0; padding: 0; }
+  .rank-list li { display: flex; align-items: center; gap: 10px; min-height: 48px; border-bottom: 1px solid var(--line-soft); }
+  .rank-list li:last-child { border-bottom: 0; }
+  .rank-n { font-family: var(--font-mono); width: 22px; color: var(--ink-soft); }
+  .rank-name { flex: 1; font-weight: 600; }
+  .mini { width: 44px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); font: inherit; font-size: 18px; cursor: pointer; touch-action: manipulation; }
+  .mini:disabled { opacity: 0.35; }
+  .saved-setup { display: flex; align-items: center; gap: 12px; background: var(--leaf-soft); border-radius: 12px; padding: 10px 12px; }
+  .saved-setup > div { flex: 1; min-width: 0; }
+  .tag { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--leaf-dark); }
+  .saved-text { font-weight: 600; overflow-wrap: anywhere; }
+
+  /* List */
+  .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .list-title { font-family: var(--font-display); font-size: 22px; font-weight: 600; margin: 0; }
+  .count { font-family: var(--font-mono); font-size: 14px; color: var(--ink-soft); margin-left: 6px; }
+  .list-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 6px; }
+  .items { list-style: none; margin: 0; padding: 0; }
+  .item { border-bottom: 1px solid var(--line-soft); }
+  .item:last-child { border-bottom: 0; }
+  .item-row { display: flex; align-items: center; min-height: 62px; }
+  .chk { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none; cursor: pointer; }
+  .chk input { width: 24px; height: 24px; accent-color: var(--leaf); margin: 0; }
+  .item-main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-align: left;
+    background: none;
+    border: 0;
+    padding: 8px 2px 8px 4px;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .item-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .item-title { font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .item-meta { font-size: 13.5px; color: var(--ink-soft); overflow-wrap: anywhere; }
+  .qty-chip { font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; background: var(--brioche-soft); color: var(--brioche-ink); border-radius: 8px; padding: 2px 7px; margin-right: 7px; white-space: nowrap; }
+  .star { color: var(--star); margin-right: 5px; }
+  .chev { flex: none; width: 24px; text-align: center; color: var(--ink-soft); font-size: 22px; line-height: 1; transition: transform .15s; }
+  .item.open .chev { transform: rotate(90deg); }
+  .item.ordered .item-title { text-decoration: line-through; color: var(--ink-soft); font-weight: 500; }
+  .panel { padding: 4px 4px 14px 52px; }
+  .panel-label { display: grid; gap: 4px; margin-top: 12px; font-size: 13px; color: var(--ink-soft); }
+  .panel-actions { margin-top: 10px; }
+  .empty { font-family: var(--font-display); font-style: italic; color: var(--ink-soft); text-align: center; padding: 28px 8px; font-size: 17px; margin: 0; }
+
+  /* Next-shop banner */
+  .next-banner { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 76px; padding: 14px 18px; margin-bottom: 16px; background: var(--leaf); color: #fff; border: 0; border-radius: var(--radius); font: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .next-banner:active { filter: brightness(0.92); }
+  .next-banner .nb-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+  .nb-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; opacity: 0.85; }
+  .nb-store { font-family: var(--font-display); font-size: 25px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.15; }
+  .nb-sub { font-size: 13.5px; opacity: 0.9; }
+  .nb-go { font-size: 34px; line-height: 1; font-weight: 400; }
+  .nb-sub b { font-weight: 700; }
+
+  /* Shop */
+  .rec { border-left: 5px solid var(--leaf); }
+  .rec-store { font-family: var(--font-display); font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; color: var(--leaf-dark); }
+  .rec-stat { margin: 0 0 8px; font-size: 16px; }
+  .rec-stat b { font-family: var(--font-mono); font-weight: 500; }
+  .rec-warn { font-size: 14px; color: var(--danger); margin: 6px 0; }
+  .rec-note { font-size: 14px; color: var(--ink-soft); margin: 6px 0; }
+  .rec .btn { width: 100%; margin-top: 12px; }
+  .section-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--ink-soft); margin: 22px 2px 10px; }
+  .tile { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 14px; background: var(--card); border: 1.5px solid var(--line); border-radius: 14px; margin-bottom: 10px; font: inherit; color: inherit; text-align: left; cursor: pointer; touch-action: manipulation; }
+  .tile:active { background: var(--leaf-soft); }
+  .tile .name { flex: 1; min-width: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
+  .tile .count-text { font-family: var(--font-mono); font-size: 12.5px; color: var(--ink-soft); text-align: right; }
+  .badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; background: var(--leaf); color: #fff; border-radius: 6px; padding: 2px 6px; margin-left: 8px; vertical-align: 2px; }
+  .store-head { margin-bottom: 4px; }
+  .back { margin-left: -8px; }
+  .store-name { font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
+  .store-sub { font-family: var(--font-mono); font-size: 13px; color: var(--ink-soft); margin: 6px 0 0; }
+  .plain { list-style: none; margin: 0; padding: 0; }
+  .plain li { display: flex; align-items: center; gap: 8px; min-height: 50px; border-bottom: 1px solid var(--line-soft); font-size: 17px; font-weight: 600; }
+  .plain li:last-child { border-bottom: 0; }
+  .plain .grow { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .plain .grow small { display: block; font-size: 13.5px; font-weight: 400; color: var(--ink-soft); }
+  .standing { background: var(--brioche-soft); border-color: var(--standing-line); }
+
+  /* Setup */
+  .store-chip { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px 0 16px; border-radius: 22px; background: var(--line-soft); font-size: 15px; font-weight: 600; gap: 4px; }
+  .store-chip button { min-width: 40px; height: 40px; padding: 0 8px; border: 0; background: none; font: inherit; font-size: 20px; color: var(--ink-soft); cursor: pointer; border-radius: 20px; touch-action: manipulation; }
+  .store-chip.armed { background: var(--danger-soft); }
+  .store-chip.armed button { color: var(--danger); font-size: 14px; font-weight: 700; }
+  .sg { margin-top: 14px; }
+  .sg-name { font-weight: 700; font-size: 15px; }
+  .so-form { display: grid; gap: 8px; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--line); }
+  .so-form .two { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
+  .file { display: inline-flex; align-items: center; position: relative; cursor: pointer; }
+  .file input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; font-size: 16px; }
+
+  /* Tab bar */
+  .tabbar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+  .tabbar-inner { max-width: 560px; margin: 0 auto; display: flex; }
+  .tab-btn { flex: 1; min-height: var(--tabbar-h); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; background: none; border: 0; font: inherit; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); cursor: pointer; position: relative; touch-action: manipulation; }
+  .tab-btn svg { width: 24px; height: 24px; }
+  .tab-btn[aria-selected="true"] { color: var(--leaf-dark); }
+  .tab-btn[aria-selected="true"]::before { content: ""; position: absolute; top: 0; left: 28%; right: 28%; height: 3px; border-radius: 0 0 4px 4px; background: var(--leaf); }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 14px); transform: translate(-50%, 12px); max-width: calc(100vw - 32px); background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 12px; font-size: 14.5px; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; z-index: 40; text-align: center; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Tutorial */
+  .tut { position: fixed; inset: 0; z-index: 50; background: var(--overlay); display: flex; align-items: flex-end; justify-content: center; }
+  .tut-sheet { position: relative; width: 100%; max-width: 560px; max-height: 94vh; max-height: 94dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: 24px 24px 0 0; padding: 22px 0 calc(14px + env(safe-area-inset-bottom)); outline: none; }
+  @media (min-width: 600px) { .tut { align-items: center; } .tut-sheet { border-radius: 24px; padding-bottom: 18px; } }
+  .tut-x { position: absolute; top: 6px; right: 8px; z-index: 2; width: 44px; height: 44px; border: 0; background: none; font-size: 28px; line-height: 1; color: var(--ink-soft); cursor: pointer; }
+  .tut-track { flex: 1; min-height: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .tut-track::-webkit-scrollbar { display: none; }
+  .tut-card { flex: 0 0 100%; scroll-snap-align: center; padding: 6px 26px 8px; overflow-y: auto; }
+  .tut-kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-soft); margin: 0 0 6px; }
+  .tut-title { font-family: var(--font-display); font-size: 32px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 12px; padding-right: 36px; }
+  .tut-card p { margin: 0 0 12px; font-size: 16.5px; }
+  .tut-aside { font-style: italic; color: var(--ink-soft); }
+  .mock { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; margin: 16px 0; pointer-events: none; }
+  .mock .pill { min-height: 36px; padding: 0 13px; font-size: 14px; }
+  .mock-arrow { text-align: center; color: var(--ink-soft); font-size: 20px; margin: 4px 0; }
+  .mock-item { font-size: 18px; font-weight: 600; }
+  .mock-big { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: var(--leaf-dark); }
+  .mock .rank-list li { min-height: 40px; }
+  .tut-card p.tut-fine { font-family: var(--font-mono); font-size: 13px; line-height: 1.55; color: var(--ink-soft); margin-top: 18px; }
+  .steps { list-style: none; counter-reset: step; margin: 14px 0 6px; padding: 0; }
+  .steps li { counter-increment: step; position: relative; padding: 0 0 14px 44px; font-size: 16.5px; min-height: 32px; }
+  .steps li::before { content: counter(step); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 15px; background: var(--leaf); color: #fff; font-family: var(--font-mono); font-weight: 500; font-size: 14px; display: flex; align-items: center; justify-content: center; }
+  .tut-dots { display: flex; justify-content: center; padding: 8px 0 2px; }
+  .dot { width: 30px; height: 30px; display: flex; align-items: center; justify-content: center; background: none; border: 0; padding: 0; cursor: pointer; }
+  .dot::after { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .2s, background-color .2s; }
+  .dot[aria-current="true"]::after { width: 22px; background: var(--leaf); }
+  .tut-actions { padding: 6px 26px 0; display: grid; gap: 4px; }
+  .tut-actions .btn { width: 100%; }
+  .tut-actions .btn-text { justify-self: center; color: var(--ink-soft); font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="top">
+    <div class="wordmark">Gruel</div>
+    <div class="tagline"><b>gr</b>ocery t<b>uel</b></div>
+  </header>
+
+  <section id="tab-list" role="tabpanel" aria-labelledby="tabbtn-list">
+    <div id="nextShop"></div>
+    <div class="card add-card">
+      <p class="card-title">Add an item</p>
+      <div class="add-line">
+        <input id="draftName" class="field" type="text" placeholder="What do you need?" autocomplete="off" enterkeyhint="done" aria-label="Item name" data-input="draftName" data-enter="addItem">
+        <button id="addBtn" type="button" class="btn" data-act="addItem" disabled>Add</button>
+      </div>
+      <div id="addDynamic"></div>
+    </div>
+    <div id="listBody"></div>
+  </section>
+
+  <section id="tab-shop" role="tabpanel" aria-labelledby="tabbtn-shop" hidden>
+    <div id="shopBody"></div>
+  </section>
+
+  <section id="tab-setup" role="tabpanel" aria-labelledby="tabbtn-setup" hidden>
+    <div id="setupBody"></div>
+  </section>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <div class="tabbar-inner" role="tablist">
+    <button type="button" class="tab-btn" id="tabbtn-list" role="tab" data-act="tab" data-tab="list" aria-selected="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg>
+      List
+    </button>
+    <button type="button" class="tab-btn" id="tabbtn-shop" role="tab" data-act="tab" data-tab="shop" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      Shop
+    </button>
+    <button type="button" class="tab-btn" id="tabbtn-setup" role="tab" data-act="tab" data-tab="setup" aria-selected="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      Setup
+    </button>
+  </div>
+</nav>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<div id="tutorial" class="tut" hidden role="dialog" aria-modal="true" aria-labelledby="tutTitle">
+  <div class="tut-sheet" id="tutSheet" tabindex="-1">
+    <button type="button" class="tut-x" data-act="tutClose" aria-label="Close for now">&times;</button>
+    <div class="tut-track" id="tutTrack">
+
+      <article class="tut-card" aria-label="1 of 6">
+        <p class="tut-kicker">Welcome</p>
+        <h2 class="tut-title" id="tutTitle">Welcome to Gruel</h2>
+        <p>Gruel is a <b>gr</b>ocery t<b>uel</b>. Specifically, it&rsquo;s a grocery tool for people who shop from more than one grocery store. It keeps one master list, remembers which store(s) have each item, and tells you which store is the most efficient choice for your next grocery shop.</p>
+        <div class="mock">
+          <div class="mock-item" style="margin-bottom:10px">5% yogurt</div>
+          <div class="pills"><span class="pill on">FreshDirect</span><span class="pill on">Wegmans</span><span class="pill on">Costco</span></div>
+        </div>
+        <p class="tut-aside">Gruel is also what you would eat if you gave up on shopping entirely.</p>
+      </article>
+
+      <article class="tut-card" aria-label="2 of 6">
+        <p class="tut-kicker">Adding items</p>
+        <h2 class="tut-title">One list, many carts</h2>
+        <p>Add what you need, then tap every store you&rsquo;d buy it from. Choose &ldquo;Anywhere&rdquo; when it doesn&rsquo;t matter.</p>
+        <div class="mock">
+          <div class="mock-item">Chicken thighs</div>
+          <div class="item-meta" style="margin:2px 0 10px">bone-in, organic</div>
+          <div class="pills"><span class="pill any">Anywhere</span><span class="pill on">FreshDirect</span><span class="pill on">Wegmans</span><span class="pill on">Balady</span></div>
+        </div>
+        <p>Fun fact: Gruel remembers your inputs for whenever the item shows up on your grocery list again!</p>
+        <p class="tut-fine">Gruel keeps your grocery list on this device only, so use Export in Setup to back it up or move it.</p>
+      </article>
+
+      <article class="tut-card" aria-label="3 of 6">
+        <p class="tut-kicker">Preferences</p>
+        <h2 class="tut-title">Rank (if you care)</h2>
+        <p>If an item could be available at multiple stores, but you prefer one, select &ldquo;I prefer one over the others&rdquo; and put the stores in order. Gruel treats them as equals when choosing where to shop, and tells you when you won&rsquo;t get your favorite.</p>
+        <div class="mock">
+          <div class="mock-item"><span class="star">&#9733;</span>Chicken thighs</div>
+          <ol class="rank-list">
+            <li><span class="rank-n">1</span><span class="rank-name">FreshDirect <small style="font-weight:400;color:var(--ink-soft)">Farmer Focus</small></span></li>
+            <li><span class="rank-n">2</span><span class="rank-name">Wegmans <small style="font-weight:400;color:var(--ink-soft)">Crescent</small></span></li>
+          </ol>
+        </div>
+        <p>If something is essential&mdash;if it&rsquo;s just not worth doing a shop if you can&rsquo;t get it&mdash;mark it with a star. Gruel will only recommend a store that carries every starred item, and warns you if no single store does.</p>
+      </article>
+
+      <article class="tut-card" aria-label="4 of 6">
+        <p class="tut-kicker">Shopping</p>
+        <h2 class="tut-title">Gruel optimizes!</h2>
+        <p>Based on availability and priorities, Gruel will recommend which grocery store is the most efficient place for you to do your next shop. That&rsquo;s the big red button at the top of the List tab.</p>
+        <div class="mock" style="padding:0;border:0;background:none">
+          <div class="next-banner" style="margin:0">
+            <span class="nb-text"><span class="nb-store">Show shopping list</span><span class="nb-sub">Your optimal store is <b>Wegmans</b>: 9 of 11 items</span></span>
+            <span class="nb-go">&rsaquo;</span>
+          </div>
+        </div>
+        <p>In the Shop tab, you can open any other store to see its list. Check items off as you buy them and they tuck away.</p>
+      </article>
+
+      <article class="tut-card" aria-label="5 of 6">
+        <p class="tut-kicker">Habits</p>
+        <h2 class="tut-title">Standing Orders</h2>
+        <p>This is my favorite part.</p>
+        <p>Certain stores have items you&rsquo;ll buy every single time, but only at those stores. Like the beef manti at Balady, or the Balthazar baguettes at Whole Foods. Add those under &ldquo;Standing Orders&rdquo; in the Setup tab, and it will permanently attach them <em>only to that store&rsquo;s shopping list</em>. These items never sway which store wins; if you want them to count, you&rsquo;ll have to enter them as regular list items.</p>
+        <div class="mock">
+          <div class="tag">Always get here</div>
+          <ul class="plain"><li><span class="qty-chip">1.5 lb</span><span class="grow">Chilled poached shrimp</span></li><li><span class="qty-chip">1 case</span><span class="grow">Ginger seltzer</span></li></ul>
+        </div>
+        <p class="tut-fine">Gruel keeps your list of Standing Orders on this device only, so use Export in Setup to back it up or move it.</p>
+      </article>
+
+      <article class="tut-card" aria-label="6 of 6">
+        <p class="tut-kicker">Getting started</p>
+        <h2 class="tut-title">Three things to do first</h2>
+        <ol class="steps">
+          <li>Tap the Setup tab and add the stores where you shop. (You can always add more stores.)</li>
+          <li>Tap the List tab, and add a few things for your next shop. Tap every store that carries each one.</li>
+          <li>Tap &ldquo;Show shopping list&rdquo; at the top of the List tab, and see what Gruel suggests.</li>
+        </ol>
+        <p>Play around with standing orders and other fun things as you go. It&rsquo;s all pretty intuitive, or at least it should be. Happy Grueling!</p>
+      </article>
+
+    </div>
+    <div class="tut-dots" id="tutDots"></div>
+    <div class="tut-actions">
+      <button type="button" class="btn" id="tutNext" data-act="tutNext">Next</button>
+      <button type="button" class="btn-text" data-act="tutNever">Dismiss and don&rsquo;t show again</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+'use strict';
+
+var STORE_KEY = 'grocery-data';
+var SEEN_KEY = 'gruel-tutorial-seen';
+var TAB_KEY = 'gruel-tab';
+var ANYWHERE = 'Anywhere';
+var TUT_COUNT = 6;
+
+var data = { stores: [], items: [], templates: {}, staples: [] };
+var ui = { tab: 'list', focusStore: null, showOrdered: false, openItemId: null, pasteOpen: false, pasteText: '', backupMsg: '', backupErr: false };
+var draft = newDraft();
+var armed = {};
+var toastTimer = null;
+
+/* ---------- utilities ---------- */
+function $(id) { return document.getElementById(id); }
+function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function reduceMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+function toast(msg) {
+  var t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2200);
+}
+function setHtml(el, html) {
+  var keep = {};
+  el.querySelectorAll('input[id],textarea[id],select[id]').forEach(function (n) { keep[n.id] = n.value; });
+  var a = document.activeElement;
+  var aid = a && a.id && el.contains(a) ? a.id : null;
+  var s = null, e = null;
+  if (aid && a.selectionStart != null) { s = a.selectionStart; e = a.selectionEnd; }
+  el.innerHTML = html;
+  Object.keys(keep).forEach(function (id) {
+    var n = document.getElementById(id);
+    if (n && el.contains(n)) n.value = keep[id];
+  });
+  if (aid) {
+    var n2 = document.getElementById(aid);
+    if (n2) {
+      try { n2.focus({ preventScroll: true }); if (s != null) n2.setSelectionRange(s, e); } catch (err) {}
+    }
+  }
+}
+function confirmThen(key, fn) {
+  if (armed[key]) { clearTimeout(armed[key]); delete armed[key]; fn(); return; }
+  armed[key] = setTimeout(function () { delete armed[key]; render(); }, 4000);
+  render();
+}
+function isArmed(key) { return !!armed[key]; }
+function sortItems(list) {
+  return list.slice().sort(function (a, b) {
+    if (a.essential !== b.essential) return a.essential ? -1 : 1;
+    return a.name.localeCompare(b.name, undefined, { sensitivity: 'base' });
+  });
+}
+
+/* ---------- data ---------- */
+function normalize() {
+  if (!Array.isArray(data.stores)) data.stores = [];
+  if (!Array.isArray(data.items)) data.items = [];
+  if (!data.templates || typeof data.templates !== 'object') data.templates = {};
+  if (!Array.isArray(data.staples)) data.staples = [];
+  data.items.forEach(function (i) {
+    if (!i.id) i.id = uid();
+    if (!Array.isArray(i.stores)) i.stores = i.store ? [i.store] : [];
+    i.rankOrderMatters = !!i.rankOrderMatters;
+    i.essential = !!i.essential;
+    i.ordered = !!i.ordered;
+    if (!i.storeNotes || typeof i.storeNotes !== 'object') i.storeNotes = {};
+    i.quantity = i.quantity ? String(i.quantity) : '';
+    i.note = typeof i.note === 'string' ? i.note : '';
+    i.name = String(i.name || '');
+  });
+  data.staples.forEach(function (s) {
+    if (!s.id) s.id = uid();
+    s.note = typeof s.note === 'string' ? s.note : '';
+    s.quantity = s.quantity ? String(s.quantity) : '';
+  });
+}
+function save() { lsSet(STORE_KEY, JSON.stringify(data)); }
+function tplKey(name) { return name.trim().toLowerCase(); }
+function saveTemplate(name, src) {
+  var key = tplKey(name);
+  if (!key) return;
+  data.templates[key] = {
+    stores: src.stores.slice(),
+    rankOrderMatters: !!src.rankOrderMatters,
+    storeNotes: Object.assign({}, src.storeNotes || {}),
+    essential: !!src.essential
+  };
+}
+function cleanSetup(src) {
+  var any = src.stores.indexOf(ANYWHERE) >= 0;
+  var stores = any ? [ANYWHERE] : src.stores.filter(function (s) { return data.stores.indexOf(s) >= 0; });
+  var notes = {};
+  stores.forEach(function (s) { if (src.storeNotes && src.storeNotes[s]) notes[s] = src.storeNotes[s]; });
+  return { stores: stores, storeNotes: notes, rankOrderMatters: !any && stores.length > 1 && !!src.rankOrderMatters, essential: !!src.essential };
+}
+function newDraft() {
+  return { name: '', quantity: '', note: '', showNote: false, stores: [], rankOrderMatters: false, storeNotes: {}, essential: false, tplKey: null, pickerOpen: true };
+}
+function itemAtStore(i, store) { return i.stores.length > 0 && (i.stores.indexOf(ANYWHERE) >= 0 || i.stores.indexOf(store) >= 0); }
+function storesText(t) {
+  var st = t.stores || [];
+  if (!st.length) return 'No store yet';
+  if (st.indexOf(ANYWHERE) >= 0) return 'Anywhere';
+  var lab = function (s) { return t.storeNotes && t.storeNotes[s] ? s + ' (' + t.storeNotes[s] + ')' : s; };
+  if (st.length === 1) return lab(st[0]);
+  if (t.rankOrderMatters) return st.map(lab).join(' › ');
+  return st.map(lab).join(', ') + ' · equally good';
+}
+function topPickInfo(item, store) {
+  if (item.rankOrderMatters && item.stores.length > 1 && item.stores.indexOf(ANYWHERE) < 0 && item.stores[0] !== store) {
+    var t = item.stores[0], v = item.storeNotes[t];
+    return v ? v + ' at ' + t : t;
+  }
+  return null;
+}
+function findItem(id) { return data.items.filter(function (i) { return i.id === id; })[0] || null; }
+function resolveRef(ref) {
+  if (ref === 'draft') return draft;
+  if (ref && ref.indexOf('item:') === 0) return findItem(ref.slice(5));
+  return null;
+}
+
+/* ---------- recommendation ---------- */
+function storeStats() {
+  var open = data.items.filter(function (i) { return !i.ordered; });
+  return data.stores.map(function (s) {
+    var at = open.filter(function (i) { return itemAtStore(i, s); });
+    return {
+      store: s,
+      cov: at.length,
+      essCov: at.filter(function (i) { return i.essential; }).length,
+      standing: data.staples.filter(function (x) { return x.store === s; }).length
+    };
+  });
+}
+function computeRecommendation() {
+  var open = data.items.filter(function (i) { return !i.ordered; });
+  if (!data.stores.length) return { type: 'no-stores' };
+  if (!open.length) return { type: 'empty' };
+  var hasStore = function (i) { return i.stores.length > 0; };
+  var isAny = function (i) { return hasStore(i) && i.stores.indexOf(ANYWHERE) >= 0; };
+  var specific = open.filter(function (i) { return i.essential && hasStore(i) && !isAny(i); });
+  var unassignedEss = open.filter(function (i) { return i.essential && !hasStore(i); });
+  var unassignedCount = open.filter(function (i) { return !hasStore(i); }).length;
+
+  var required = null;
+  specific.forEach(function (item) {
+    var set = {};
+    item.stores.forEach(function (s) { set[s] = true; });
+    if (required === null) required = set;
+    else { var next = {}; Object.keys(required).forEach(function (s) { if (set[s]) next[s] = true; }); required = next; }
+  });
+
+  var candidates, conflict = false;
+  if (required === null) candidates = data.stores.slice();
+  else if (Object.keys(required).length > 0) candidates = data.stores.filter(function (s) { return required[s]; });
+  else {
+    conflict = true;
+    var counts = {};
+    data.stores.forEach(function (s) { counts[s] = 0; });
+    specific.forEach(function (item) { item.stores.forEach(function (s) { if (counts[s] !== undefined) counts[s]++; }); });
+    var max = Math.max.apply(null, data.stores.map(function (s) { return counts[s]; }));
+    candidates = data.stores.filter(function (s) { return counts[s] === max; });
+  }
+  if (!candidates.length) candidates = data.stores.slice();
+
+  var coverage = function (s) { return open.filter(function (i) { return itemAtStore(i, s); }).length; };
+  var essCoverage = function (s) { return open.filter(function (i) { return i.essential && itemAtStore(i, s); }).length; };
+
+  var best = null;
+  candidates.forEach(function (s) {
+    var cov = coverage(s);
+    if (!best || cov > best.cov) best = { store: s, cov: cov };
+    else if (cov === best.cov) {
+      var cur = specific.filter(function (i) { return i.rankOrderMatters && i.stores[0] === s; }).length;
+      var prev = specific.filter(function (i) { return i.rankOrderMatters && i.stores[0] === best.store; }).length;
+      if (cur > prev) best = { store: s, cov: cov };
+    }
+  });
+
+  var missed = conflict ? specific.filter(function (i) { return i.stores.indexOf(best.store) < 0; }) : [];
+  var nonTop = [];
+  open.forEach(function (item) {
+    if (!item.rankOrderMatters || item.stores.length < 2 || isAny(item)) return;
+    if (item.stores[0] === best.store || item.stores.indexOf(best.store) < 0) return;
+    nonTop.push({ name: item.name, got: item.storeNotes[best.store], prefer: topPickInfo(item, best.store) });
+  });
+
+  return {
+    type: conflict ? 'conflict' : 'ok',
+    store: best.store,
+    coverage: best.cov,
+    total: open.length,
+    essentialTotal: specific.length + unassignedEss.length,
+    essentialCovered: essCoverage(best.store),
+    missed: missed,
+    unassignedEss: unassignedEss,
+    unassignedCount: unassignedCount,
+    nonTop: nonTop
+  };
+}
+
+/* ---------- picker ---------- */
+function pickerHtml(ref, t) {
+  var any = t.stores.indexOf(ANYWHERE) >= 0;
+  var sel = any ? [] : t.stores;
+  var r = esc(ref);
+  var h = '<div class="picker"><div class="pills">';
+  h += '<button type="button" class="pill any" aria-pressed="' + any + '" data-act="pkAnywhere" data-ref="' + r + '">Anywhere</button>';
+  data.stores.forEach(function (s) {
+    h += '<button type="button" class="pill" aria-pressed="' + (sel.indexOf(s) >= 0) + '"' + (any ? ' disabled' : '') + ' data-act="pkStore" data-ref="' + r + '" data-store="' + esc(s) + '">' + esc(s) + '</button>';
+  });
+  h += '</div>';
+  if (!any && sel.length === 0) {
+    h += '<p class="hint">' + (t.essential
+      ? 'Essential, but no store picked yet. Tap every store that carries an acceptable version.'
+      : 'No store picked. It will wait under &ldquo;No store yet&rdquo; until you choose one.') + '</p>';
+  }
+  if (!any && sel.length === 1) {
+    h += '<p class="hint">Only at ' + esc(sel[0]) + '. If another store carries an acceptable version, tap it too so Gruel can route around ' + esc(sel[0]) + '.</p>';
+  }
+  if (!any && sel.length >= 1) {
+    h += '<div class="variants">';
+    sel.forEach(function (s) {
+      h += '<label class="variant"><span>' + esc(s) + '</span><input class="field" type="text" placeholder="Specific product (optional)" autocomplete="off" value="' + esc((t.storeNotes || {})[s] || '') + '" data-change="pkVariant" data-ref="' + r + '" data-store="' + esc(s) + '"></label>';
+    });
+    h += '</div>';
+  }
+  if (!any && sel.length > 1) {
+    h += '<label class="check-line"><input type="checkbox"' + (t.rankOrderMatters ? ' checked' : '') + ' data-change="pkRank" data-ref="' + r + '"><span>I prefer one over the others</span></label>';
+    if (t.rankOrderMatters) {
+      h += '<ol class="rank-list">';
+      sel.forEach(function (s, i) {
+        h += '<li><span class="rank-n">' + (i + 1) + '</span><span class="rank-name">' + esc(s) + '</span>' +
+          '<button type="button" class="mini" data-act="pkMove" data-ref="' + r + '" data-i="' + i + '" data-dir="-1"' + (i === 0 ? ' disabled' : '') + ' aria-label="Move ' + esc(s) + ' up">&uarr;</button>' +
+          '<button type="button" class="mini" data-act="pkMove" data-ref="' + r + '" data-i="' + i + '" data-dir="1"' + (i === sel.length - 1 ? ' disabled' : '') + ' aria-label="Move ' + esc(s) + ' down">&darr;</button></li>';
+      });
+      h += '</ol><p class="hint">Top is your favorite.</p>';
+    } else {
+      h += '<p class="hint">Equally good from any of these.</p>';
+    }
+  }
+  return h + '</div>';
+}
+function afterTargetChange(ref) {
+  if (ref === 'draft') { renderAddDynamic(); return; }
+  var item = resolveRef(ref);
+  if (item) { saveTemplate(item.name, item); save(); }
+  render();
+}
+
+/* ---------- add form ---------- */
+function renderAddDynamic() {
+  var el = $('addDynamic');
+  var name = draft.name.trim();
+  if (!name) {
+    setHtml(el, '<p class="hint">Type an item. If you&rsquo;ve added it before, Gruel fills in where it comes from.</p>');
+    return;
+  }
+  var h = '<div class="detail-row">' +
+    '<button type="button" class="pill" aria-pressed="' + draft.essential + '" data-act="draftEssential"><span class="star" style="color:inherit;margin-right:6px">&#9733;</span>Essential</button>' +
+    '<input class="field qty" type="text" placeholder="Qty" autocomplete="off" aria-label="Quantity" value="' + esc(draft.quantity) + '" data-input="draftQty">' +
+    '</div>';
+  if (draft.showNote || draft.note) {
+    h += '<label class="panel-label">Note<input id="draftNote" class="field" type="text" placeholder="Optional" autocomplete="off" value="' + esc(draft.note) + '" data-input="draftNote"></label>';
+  } else {
+    h += '<button type="button" class="btn-text" data-act="draftShowNote">+ Add a note</button>';
+  }
+  h += '<div class="sub-title">Where it can come from</div>';
+  if (!data.stores.length) {
+    h += '<p class="hint">Add your stores in Setup first, then tap the ones that carry this. <button type="button" class="btn-text" data-act="goSetup">Open Setup</button></p>';
+  } else if (draft.tplKey && !draft.pickerOpen && draft.stores.length) {
+    h += '<div class="saved-setup"><div><div class="tag">Saved setup</div><div class="saved-text">' + esc(storesText(draft)) + '</div></div><button type="button" class="btn-text" data-act="draftChange">Change</button></div>';
+  } else {
+    h += pickerHtml('draft', draft);
+  }
+  setHtml(el, h);
+}
+function onNameInput(value) {
+  draft.name = value;
+  var key = tplKey(value);
+  var tpl = key ? data.templates[key] : null;
+  if (tpl) {
+    if (draft.tplKey !== key) {
+      Object.assign(draft, cleanSetup(tpl));
+      draft.tplKey = key;
+      draft.pickerOpen = false;
+    }
+  } else if (draft.tplKey) {
+    draft.stores = []; draft.storeNotes = {}; draft.rankOrderMatters = false; draft.essential = false;
+    draft.tplKey = null; draft.pickerOpen = true;
+  }
+  $('addBtn').disabled = !value.trim();
+  renderAddDynamic();
+}
+function addItem() {
+  var name = draft.name.trim();
+  if (!name) return;
+  var clean = cleanSetup(draft);
+  var item = {
+    id: uid(), name: name, note: draft.note.trim(), quantity: draft.quantity.trim(),
+    stores: clean.stores, rankOrderMatters: clean.rankOrderMatters, storeNotes: clean.storeNotes,
+    essential: !!draft.essential, ordered: false
+  };
+  data.items.push(item);
+  saveTemplate(name, item);
+  save();
+  draft = newDraft();
+  $('draftName').value = '';
+  $('addBtn').disabled = true;
+  renderAddDynamic();
+  render();
+  toast('Added ' + name);
+  $('draftName').focus();
+}
+
+/* ---------- list rendering ---------- */
+function itemPanelHtml(item) {
+  var id = esc(item.id);
+  return '<div class="panel">' +
+    '<div class="detail-row"><button type="button" class="pill" aria-pressed="' + item.essential + '" data-act="itemEssential" data-id="' + id + '"><span class="star" style="color:inherit;margin-right:6px">&#9733;</span>Essential</button>' +
+    '<input class="field qty" type="text" placeholder="Qty" autocomplete="off" aria-label="Quantity" value="' + esc(item.quantity) + '" data-change="itemQty" data-id="' + id + '"></div>' +
+    '<label class="panel-label">Note<input class="field" type="text" placeholder="Optional" autocomplete="off" value="' + esc(item.note) + '" data-change="itemNote" data-id="' + id + '"></label>' +
+    '<div class="sub-title">Where it can come from</div>' +
+    (data.stores.length ? pickerHtml('item:' + item.id, item) : '<p class="hint">Add your stores in Setup first.</p>') +
+    '<div class="panel-actions"><button type="button" class="btn-text danger" data-act="deleteItem" data-id="' + id + '">Delete item</button></div>' +
+    '</div>';
+}
+function itemRowHtml(item, store) {
+  var open = ui.openItemId === item.id;
+  var parts = [];
+  if (store) {
+    var v = item.storeNotes && item.storeNotes[store];
+    if (v) parts.push(esc(v));
+    if (item.note) parts.push(esc(item.note));
+    var top = topPickInfo(item, store);
+    if (top) parts.push('<span class="soft-warn">Not your top pick, you prefer ' + esc(top) + '</span>');
+  } else {
+    parts.push(item.stores.length ? esc(storesText(item)) : '<span class="warn">No store yet</span>');
+    if (item.note) parts.push(esc(item.note));
+  }
+  var id = esc(item.id);
+  return '<li class="item' + (item.ordered ? ' ordered' : '') + (open ? ' open' : '') + '">' +
+    '<div class="item-row">' +
+    '<label class="chk" aria-label="Mark ' + esc(item.name) + ' ordered"><input type="checkbox"' + (item.ordered ? ' checked' : '') + ' data-change="itemOrdered" data-id="' + id + '"></label>' +
+    '<button type="button" class="item-main" data-act="toggleOpen" data-id="' + id + '" aria-expanded="' + open + '">' +
+    '<span class="item-text"><span class="item-title">' + (item.essential ? '<span class="star" title="Essential">&#9733;</span>' : '') +
+    (item.quantity ? '<span class="qty-chip">' + esc(item.quantity) + '</span>' : '') + esc(item.name) + '</span>' +
+    (parts.length ? '<span class="item-meta">' + parts.join(' · ') + '</span>' : '') + '</span>' +
+    '<span class="chev" aria-hidden="true">›</span></button></div>' +
+    (open ? itemPanelHtml(item) : '') + '</li>';
+}
+function listActionsHtml(orderedCount, extra) {
+  var h = '<div class="list-actions">' + (extra || '');
+  h += '<button type="button" class="btn secondary small" data-act="toggleShowOrdered">' + (ui.showOrdered ? 'Hide ordered' : 'Show ordered') + (orderedCount ? ' (' + orderedCount + ')' : '') + '</button>';
+  if (orderedCount) {
+    var a = isArmed('clearOrdered');
+    h += '<button type="button" class="btn secondary small' + (a ? ' armed' : '') + '" data-act="clearOrdered">' + (a ? 'Tap again to clear ' + orderedCount : 'Clear ordered') + '</button>';
+  }
+  return h + '</div>';
+}
+function renderNextShop() {
+  var rec = computeRecommendation();
+  var el = $('nextShop');
+  if (rec.type !== 'ok' && rec.type !== 'conflict') { setHtml(el, ''); return; }
+  setHtml(el, '<button type="button" class="next-banner" data-act="openRec" data-store="' + esc(rec.store) + '">' +
+    '<span class="nb-text"><span class="nb-store">Show shopping list</span>' +
+    '<span class="nb-sub">Your optimal store is <b>' + esc(rec.store) + '</b>: ' + rec.coverage + ' of ' + rec.total + ' items' + '</span>' + (rec.type === 'conflict' && rec.missed.length ? '<span class="nb-sub">Missing ' + (rec.missed.length === 1 ? 'a starred item' : rec.missed.length + ' starred items') + '</span>' : '') + '</span>' +
+    '<span class="nb-go" aria-hidden="true">\u203A</span></button>');
+}
+function renderList() {
+  renderNextShop();
+  var open = data.items.filter(function (i) { return !i.ordered; });
+  var orderedCount = data.items.length - open.length;
+  var shown = sortItems(ui.showOrdered ? data.items : open);
+  var h = '<div class="card"><div class="list-head"><h2 class="list-title">Your list<span class="count">' + open.length + '</span></h2></div>';
+  h += listActionsHtml(orderedCount, '<button type="button" class="btn secondary small" data-act="shareFlat">Share or save</button>');
+  if (shown.length) {
+    h += '<ul class="items">' + shown.map(function (i) { return itemRowHtml(i, null); }).join('') + '</ul>';
+  } else {
+    h += '<p class="empty">' + (data.items.length ? 'Everything is ordered.' : 'Nothing on the list yet.') + '</p>';
+  }
+  h += '</div>';
+  setHtml($('listBody'), h);
+}
+
+/* ---------- shop rendering ---------- */
+function tilesHtml(stats, recStore) {
+  var sorted = stats.slice().sort(function (a, b) { return b.cov - a.cov; });
+  return sorted.map(function (s) {
+    var bits = [s.cov + (s.cov === 1 ? ' item' : ' items')];
+    if (s.essCov) bits.push(s.essCov + '★');
+    if (s.standing) bits.push(s.standing + ' standing');
+    return '<button type="button" class="tile" data-act="openStore" data-store="' + esc(s.store) + '">' +
+      '<span class="name">' + esc(s.store) + (s.store === recStore ? '<span class="badge">Pick</span>' : '') + '</span>' +
+      '<span class="count-text">' + esc(bits.join(' · ')) + '</span><span class="chev" aria-hidden="true">›</span></button>';
+  }).join('');
+}
+function emptyCardHtml(title, body, btnLabel, act) {
+  return '<div class="card"><p class="card-title">Next shop</p><h2 class="list-title" style="margin-bottom:6px">' + esc(title) + '</h2><p class="hint" style="margin-top:0">' + esc(body) + '</p>' +
+    (btnLabel ? '<div class="btn-row"><button type="button" class="btn small" data-act="' + act + '">' + esc(btnLabel) + '</button></div>' : '') + '</div>';
+}
+function listText(title, items, staples, store) {
+  var lines = [title, ''];
+  if (staples && staples.length) {
+    lines.push('Always get here:');
+    staples.forEach(function (s) { lines.push('- ' + [s.quantity, s.name].filter(Boolean).join(' ') + (s.note ? ' (' + s.note + ')' : '')); });
+    lines.push('');
+    if (items.length) lines.push('From your list:');
+  }
+  sortItems(items).forEach(function (it) {
+    var v = store && it.storeNotes && it.storeNotes[store];
+    lines.push('- ' + (it.essential ? '★ ' : '') + [it.quantity, it.name].filter(Boolean).join(' ') + (v ? ' — ' + v : '') + (it.note ? ' (' + it.note + ')' : ''));
+  });
+  return lines.join('\n');
+}
+function storeViewHtml(store) {
+  var all = data.items.filter(function (i) { return itemAtStore(i, store); });
+  var done = all.filter(function (i) { return i.ordered; });
+  var items = sortItems(ui.showOrdered ? all : all.filter(function (i) { return !i.ordered; }));
+  var staples = data.staples.filter(function (s) { return s.store === store; });
+  var sub = all.length ? done.length + ' of ' + all.length + ' ordered' : 'Nothing from your list here';
+  if (staples.length) sub += ' · ' + staples.length + ' standing';
+  var h = '<div class="store-head"><button type="button" class="btn-text back" data-act="storeBack">‹ All stores</button>' +
+    '<h2 class="store-name">' + esc(store) + '</h2><p class="store-sub">' + esc(sub) + '</p>' +
+    listActionsHtml(done.length, '<button type="button" class="btn secondary small" data-act="shareStore">Share or save</button>') + '</div>';
+  if (staples.length) {
+    h += '<div class="card standing"><p class="card-title" style="color:var(--brioche-ink)">Always get here</p><ul class="plain">' +
+      staples.map(function (s) {
+        return '<li>' + (s.quantity ? '<span class="qty-chip">' + esc(s.quantity) + '</span>' : '') + '<span class="grow">' + esc(s.name) + (s.note ? '<small>' + esc(s.note) + '</small>' : '') + '</span></li>';
+      }).join('') + '</ul></div>';
+  }
+  if (items.length) {
+    h += '<div class="card"><p class="card-title">From your list</p><ul class="items">' + items.map(function (i) { return itemRowHtml(i, store); }).join('') + '</ul></div>';
+  } else if (!staples.length) {
+    h += '<p class="empty">' + (all.length ? 'Everything here is ordered.' : 'Nothing to get here.') + '</p>';
+  } else if (all.length) {
+    h += '<p class="empty">Everything from your list is ordered.</p>';
+  }
+  return h;
+}
+function renderShop() {
+  if (ui.focusStore && data.stores.indexOf(ui.focusStore) >= 0) {
+    setHtml($('shopBody'), storeViewHtml(ui.focusStore));
+    return;
+  }
+  ui.focusStore = null;
+  var rec = computeRecommendation();
+  var h = '';
+  if (rec.type === 'no-stores') {
+    h = emptyCardHtml('Add your stores first', 'Gruel needs to know where you shop. Head to Setup and add them.', 'Open Setup', 'goSetup');
+  } else if (rec.type === 'empty') {
+    h = emptyCardHtml(data.items.length ? 'Everything is ordered' : 'Nothing to shop for', data.items.length ? 'Nothing left to order. Pick a store below to see its standing orders.' : 'Add items on the List tab and Gruel will pick a store.', data.items.length ? '' : 'Open List', 'goList') + '<div class="section-label">Stores</div>' + tilesHtml(storeStats(), null);
+  } else {
+    h = '<div class="card rec"><p class="card-title">Next shop</p><h2 class="rec-store">' + esc(rec.store) + '</h2>' +
+      '<p class="rec-stat">Covers <b>' + rec.coverage + '</b> of <b>' + rec.total + '</b> items' +
+      (rec.essentialTotal ? ', and <b>' + rec.essentialCovered + '</b> of <b>' + rec.essentialTotal + '</b> essentials' : '') + '.</p>';
+    if (rec.type === 'conflict' && rec.missed.length) {
+      h += '<p class="rec-warn">No single store covers every essential. ' + esc(rec.store) + ' still misses: ' + rec.missed.map(function (i) { return esc(i.name); }).join(', ') + '.</p>';
+    }
+    if (rec.unassignedEss.length) {
+      h += '<p class="rec-warn">Essential but no store yet: ' + rec.unassignedEss.map(function (i) { return esc(i.name); }).join(', ') + '.</p>';
+    }
+    if (rec.nonTop.length) {
+      h += rec.nonTop.map(function (n) {
+        return '<p class="rec-note">Not your top pick for ' + esc(n.name) + (n.got ? ' (' + esc(n.got) + ')' : '') + '. You prefer ' + esc(n.prefer) + '.</p>';
+      }).join('');
+    }
+    if (rec.unassignedCount) {
+      h += '<p class="rec-note">' + rec.unassignedCount + (rec.unassignedCount === 1 ? ' item has' : ' items have') + ' no store yet, so ' + (rec.unassignedCount === 1 ? 'it isn&rsquo;t' : 'they aren&rsquo;t') + ' counted. <button type="button" class="btn-text" data-act="goList">See list</button></p>';
+    }
+    h += '<button type="button" class="btn" data-act="openStore" data-store="' + esc(rec.store) + '">Open ' + esc(rec.store) + ' list</button></div>' +
+      '<div class="section-label">Or shop somewhere else</div>' + tilesHtml(storeStats(), rec.store);
+  }
+  setHtml($('shopBody'), h);
+}
+
+/* ---------- setup rendering ---------- */
+function renderSetup() {
+  var h = '<div class="card"><p class="card-title">Your stores</p><div class="pills">';
+  if (data.stores.length) {
+    h += data.stores.map(function (s) {
+      var a = isArmed('store:' + s);
+      return '<span class="store-chip' + (a ? ' armed' : '') + '"><span>' + esc(s) + '</span><button type="button" data-act="removeStore" data-store="' + esc(s) + '" aria-label="Remove ' + esc(s) + '">' + (a ? 'Remove?' : '×') + '</button></span>';
+    }).join('');
+  } else {
+    h += '<p class="hint" style="margin:0">No stores yet. Add the ones you shop at.</p>';
+  }
+  h += '</div><div class="add-line" style="margin-top:14px"><input id="newStore" class="field" type="text" placeholder="Add a store" autocomplete="off" enterkeyhint="done" data-enter="addStore"><button type="button" class="btn" data-act="addStore">Add</button></div>' +
+    '<p class="hint">Removing a store also takes it off every item and standing order.</p></div>';
+
+  h += '<div class="card"><p class="card-title">Standing orders</p><p class="hint" style="margin-top:0">Things you always get at one specific store. They never affect which store Gruel picks; they just appear on that store&rsquo;s list.</p>';
+  data.stores.forEach(function (s) {
+    var rows = data.staples.filter(function (x) { return x.store === s; });
+    if (!rows.length) return;
+    h += '<div class="sg"><div class="sg-name">' + esc(s) + '</div><ul class="plain">' + rows.map(function (x) {
+      var a = isArmed('staple:' + x.id);
+      return '<li>' + (x.quantity ? '<span class="qty-chip">' + esc(x.quantity) + '</span>' : '') + '<span class="grow">' + esc(x.name) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span>' +
+        '<button type="button" class="btn-text danger" data-act="removeStaple" data-id="' + esc(x.id) + '">' + (a ? 'Remove?' : 'Delete') + '</button></li>';
+    }).join('') + '</ul></div>';
+  });
+  if (data.stores.length) {
+    h += '<div class="so-form"><div class="two"><input id="spQty" class="field" type="text" placeholder="Qty" autocomplete="off"><input id="spName" class="field" type="text" placeholder="Item, like beef dumplings" autocomplete="off" data-enter="addStaple"></div>' +
+      '<select id="spStore" class="field" aria-label="Store">' + data.stores.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') + '</select>' +
+      '<input id="spNote" class="field" type="text" placeholder="Note (optional)" autocomplete="off" data-enter="addStaple">' +
+      '<button type="button" class="btn" data-act="addStaple">Add standing order</button></div>';
+  } else {
+    h += '<p class="hint">Add a store first.</p>';
+  }
+  h += '</div>';
+
+  h += '<div class="card"><p class="card-title">Backup</p><p class="hint" style="margin-top:0">Gruel keeps your list on this device only. Export a copy now and then, or use it to move to another phone or computer.</p>' +
+    '<div class="btn-row"><button type="button" class="btn secondary small" data-act="exportData">Export</button>' +
+    '<label class="btn secondary small file">Import<input type="file" accept="application/json,.json" data-change="importFile"></label></div>' +
+    '<div class="btn-row" style="margin-top:4px"><button type="button" class="btn-text" data-act="copyBackup">Copy backup as text</button><button type="button" class="btn-text" data-act="togglePaste">Restore from pasted text</button></div>';
+  if (ui.pasteOpen) {
+    h += '<textarea id="pasteBox" class="field" placeholder="Paste a backup here">' + esc(ui.pasteText) + '</textarea><div class="btn-row"><button type="button" class="btn small" data-act="restorePaste">Restore</button></div>';
+  }
+  h += '<p class="status' + (ui.backupErr ? ' error' : '') + '" role="status">' + esc(ui.backupMsg) + '</p></div>';
+
+  h += '<div class="card"><p class="card-title">Help</p><div class="btn-row" style="margin-top:0"><button type="button" class="btn secondary small" data-act="showTutorial">Show the tutorial</button></div>' +
+    '<p class="hint">Gruel: a grocery tool, as thin as advertised.</p></div>';
+  setHtml($('setupBody'), h);
+}
+
+/* ---------- render / tabs ---------- */
+function render() {
+  ['list', 'shop', 'setup'].forEach(function (t) {
+    $('tab-' + t).hidden = ui.tab !== t;
+    $('tabbtn-' + t).setAttribute('aria-selected', ui.tab === t ? 'true' : 'false');
+  });
+  if (ui.tab === 'list') renderList();
+  else if (ui.tab === 'shop') renderShop();
+  else renderSetup();
+}
+function setTab(t) {
+  if (t === ui.tab) {
+    if (t === 'shop' && ui.focusStore) { ui.focusStore = null; render(); window.scrollTo(0, 0); }
+    return;
+  }
+  ui.tab = t;
+  ui.openItemId = null;
+  lsSet(TAB_KEY, t);
+  render();
+  window.scrollTo(0, 0);
+}
+
+/* ---------- sharing, backup ---------- */
+function downloadText(name, text, mime) {
+  var blob = new Blob([text], { type: mime });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+function shareOrDownload(filename, title, text) {
+  if (navigator.share) {
+    navigator.share({ title: title, text: text }).catch(function (e) {
+      if (!e || e.name !== 'AbortError') downloadText(filename, text, 'text/plain');
+    });
+    return;
+  }
+  downloadText(filename, text, 'text/plain');
+  toast('Saved as a text file');
+}
+function setBackupMsg(msg, isErr) {
+  ui.backupMsg = msg; ui.backupErr = !!isErr;
+  if (ui.tab === 'setup') renderSetup();
+}
+function today() { return new Date().toISOString().slice(0, 10); }
+function exportBackup() {
+  var text = JSON.stringify(data, null, 2);
+  var name = 'gruel-backup-' + today() + '.json';
+  try {
+    var file = new File([text], name, { type: 'application/json' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'Gruel backup' }).then(function () {
+        setBackupMsg('Backup shared.');
+      }).catch(function (e) {
+        if (e && e.name === 'AbortError') return;
+        downloadText(name, text, 'application/json'); setBackupMsg('Backup downloaded.');
+      });
+      return;
+    }
+  } catch (e) {}
+  downloadText(name, text, 'application/json');
+  setBackupMsg('Backup downloaded.');
+}
+function copyBackup() {
+  var text = JSON.stringify(data);
+  var fallback = function () {
+    ui.pasteOpen = true; ui.pasteText = text;
+    setBackupMsg('Could not copy automatically. Select all in the box below and copy it.', true);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { toast('Backup copied'); setBackupMsg('Backup copied to the clipboard.'); }, fallback);
+  } else { fallback(); }
+}
+function importFromText(text) {
+  var parsed;
+  try { parsed = JSON.parse(text); } catch (e) { setBackupMsg('Could not read that as a Gruel backup.', true); return false; }
+  if (!parsed || !Array.isArray(parsed.items) || !Array.isArray(parsed.stores)) { setBackupMsg('That does not look like a Gruel backup.', true); return false; }
+  if (!window.confirm('Replace everything in Gruel with this backup?')) return false;
+  data = parsed;
+  normalize();
+  save();
+  lsSet(SEEN_KEY, '1');
+  ui.focusStore = null; ui.openItemId = null; ui.pasteOpen = false; ui.pasteText = '';
+  draft = newDraft();
+  $('draftName').value = '';
+  $('addBtn').disabled = true;
+  renderAddDynamic();
+  setBackupMsg('Backup restored.');
+  render();
+  return true;
+}
+
+/* ---------- tutorial ---------- */
+function tutIndex() { var tr = $('tutTrack'); return tr.clientWidth ? Math.round(tr.scrollLeft / tr.clientWidth) : 0; }
+function updateTut() {
+  var i = Math.max(0, Math.min(TUT_COUNT - 1, tutIndex()));
+  Array.prototype.forEach.call($('tutDots').children, function (d, n) {
+    if (n === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current');
+  });
+  $('tutNext').textContent = i === TUT_COUNT - 1 ? (data.stores.length ? 'Start using Gruel' : 'Let\u2019s go add my stores!') : 'Next';
+}
+function openTutorial() {
+  $('tutorial').hidden = false;
+  document.body.style.overflow = 'hidden';
+  $('tutTrack').scrollLeft = 0;
+  updateTut();
+  $('tutSheet').focus();
+}
+function closeTutorial() { $('tutorial').hidden = true; document.body.style.overflow = ''; }
+function tutGo(i) {
+  var tr = $('tutTrack');
+  tr.scrollTo({ left: i * tr.clientWidth, behavior: reduceMotion() ? 'auto' : 'smooth' });
+}
+function tutNext() {
+  var i = tutIndex();
+  if (i >= TUT_COUNT - 1) {
+    lsSet(SEEN_KEY, '1');
+    closeTutorial();
+    if (!data.stores.length) {
+      setTab('setup');
+      setTimeout(function () { var f = $('newStore'); if (f) f.focus(); }, 60);
+    }
+    return;
+  }
+  tutGo(i + 1);
+}
+
+/* ---------- handlers ---------- */
+var actions = {
+  tab: function (el) { setTab(el.dataset.tab); },
+  goSetup: function () { setTab('setup'); },
+  goList: function () { setTab('list'); },
+  addItem: addItem,
+  draftEssential: function () { draft.essential = !draft.essential; renderAddDynamic(); },
+  draftShowNote: function () { draft.showNote = true; renderAddDynamic(); var n = $('draftNote'); if (n) n.focus(); },
+  draftChange: function () { draft.pickerOpen = true; renderAddDynamic(); },
+  pkAnywhere: function (el) {
+    var t = resolveRef(el.dataset.ref); if (!t) return;
+    if (t.stores.indexOf(ANYWHERE) >= 0) t.stores = []; else { t.stores = [ANYWHERE]; t.storeNotes = {}; }
+    t.rankOrderMatters = false;
+    afterTargetChange(el.dataset.ref);
+  },
+  pkStore: function (el) {
+    var t = resolveRef(el.dataset.ref); if (!t || t.stores.indexOf(ANYWHERE) >= 0) return;
+    var s = el.dataset.store, i = t.stores.indexOf(s);
+    if (i < 0) t.stores.push(s); else { t.stores.splice(i, 1); delete t.storeNotes[s]; }
+    if (t.stores.length < 2) t.rankOrderMatters = false;
+    afterTargetChange(el.dataset.ref);
+  },
+  pkMove: function (el) {
+    var t = resolveRef(el.dataset.ref); if (!t) return;
+    var i = parseInt(el.dataset.i, 10), j = i + parseInt(el.dataset.dir, 10);
+    if (j < 0 || j >= t.stores.length) return;
+    var tmp = t.stores[i]; t.stores[i] = t.stores[j]; t.stores[j] = tmp;
+    afterTargetChange(el.dataset.ref);
+  },
+  toggleOpen: function (el) { ui.openItemId = ui.openItemId === el.dataset.id ? null : el.dataset.id; render(); },
+  itemEssential: function (el) {
+    var it = findItem(el.dataset.id); if (!it) return;
+    it.essential = !it.essential; saveTemplate(it.name, it); save(); render();
+  },
+  deleteItem: function (el) {
+    var it = findItem(el.dataset.id); if (!it) return;
+    data.items = data.items.filter(function (i) { return i.id !== it.id; });
+    ui.openItemId = null; save(); render(); toast('Removed ' + it.name);
+  },
+  openStore: function (el) { ui.focusStore = el.dataset.store; ui.openItemId = null; render(); window.scrollTo(0, 0); },
+  openRec: function (el) { setTab('shop'); ui.focusStore = el.dataset.store; ui.openItemId = null; render(); window.scrollTo(0, 0); },
+  storeBack: function () { ui.focusStore = null; ui.openItemId = null; render(); window.scrollTo(0, 0); },
+  toggleShowOrdered: function () { ui.showOrdered = !ui.showOrdered; render(); },
+  clearOrdered: function () {
+    confirmThen('clearOrdered', function () {
+      data.items = data.items.filter(function (i) { return !i.ordered; });
+      ui.openItemId = null; save(); render(); toast('Cleared ordered items');
+    });
+  },
+  shareFlat: function () {
+    var items = data.items.filter(function (i) { return !i.ordered; });
+    if (!items.length) { toast('Nothing to share yet'); return; }
+    shareOrDownload('gruel-list.txt', 'Gruel list', listText('Gruel list', items, null, null));
+  },
+  shareStore: function () {
+    var store = ui.focusStore; if (!store) return;
+    var items = data.items.filter(function (i) { return !i.ordered && itemAtStore(i, store); });
+    var staples = data.staples.filter(function (s) { return s.store === store; });
+    if (!items.length && !staples.length) { toast('Nothing to share yet'); return; }
+    shareOrDownload('gruel-' + store.replace(/[^a-z0-9]+/gi, '-').toLowerCase() + '.txt', 'Gruel: ' + store, listText('Gruel: ' + store, items, staples, store));
+  },
+  addStore: function () {
+    var el = $('newStore'); if (!el) return;
+    var name = el.value.trim();
+    if (!name) return;
+    if (data.stores.some(function (s) { return s.toLowerCase() === name.toLowerCase(); })) { toast(name + ' is already there'); return; }
+    data.stores.push(name); save(); el.value = ''; renderSetup(); toast('Added ' + name);
+    var f = $('newStore'); if (f) f.focus();
+  },
+  removeStore: function (el) {
+    var name = el.dataset.store;
+    confirmThen('store:' + name, function () {
+      data.stores = data.stores.filter(function (s) { return s !== name; });
+      data.items.forEach(function (it) {
+        it.stores = it.stores.filter(function (s) { return s !== name; });
+        delete it.storeNotes[name];
+        if (it.stores.length < 2) it.rankOrderMatters = false;
+      });
+      data.staples = data.staples.filter(function (s) { return s.store !== name; });
+      if (ui.focusStore === name) ui.focusStore = null;
+      save(); render(); toast('Removed ' + name);
+    });
+  },
+  addStaple: function () {
+    var name = ($('spName') || {}).value, store = ($('spStore') || {}).value;
+    if (!name || !name.trim() || !store) return;
+    data.staples.push({ id: uid(), name: name.trim(), store: store, quantity: ($('spQty').value || '').trim(), note: ($('spNote').value || '').trim() });
+    save();
+    $('spName').value = ''; $('spQty').value = ''; $('spNote').value = '';
+    renderSetup(); toast('Added to ' + store);
+    var f = $('spName'); if (f) f.focus();
+  },
+  removeStaple: function (el) {
+    var id = el.dataset.id;
+    confirmThen('staple:' + id, function () {
+      data.staples = data.staples.filter(function (s) { return s.id !== id; });
+      save(); render();
+    });
+  },
+  exportData: exportBackup,
+  copyBackup: copyBackup,
+  togglePaste: function () { ui.pasteOpen = !ui.pasteOpen; renderSetup(); },
+  restorePaste: function () { var b = $('pasteBox'); if (b) importFromText(b.value); },
+  showTutorial: openTutorial,
+  tutNext: tutNext,
+  tutGo: function (el) { tutGo(parseInt(el.dataset.i, 10)); },
+  tutClose: closeTutorial,
+  tutNever: function () { lsSet(SEEN_KEY, '1'); closeTutorial(); }
+};
+var changes = {
+  itemOrdered: function (el) {
+    var it = findItem(el.dataset.id); if (!it) return;
+    it.ordered = el.checked; save(); render();
+  },
+  itemQty: function (el) { var it = findItem(el.dataset.id); if (it) { it.quantity = el.value.trim(); save(); } },
+  itemNote: function (el) { var it = findItem(el.dataset.id); if (it) { it.note = el.value.trim(); save(); } },
+  pkRank: function (el) {
+    var t = resolveRef(el.dataset.ref); if (!t) return;
+    t.rankOrderMatters = el.checked && t.stores.length > 1;
+    afterTargetChange(el.dataset.ref);
+  },
+  pkVariant: function (el) {
+    var t = resolveRef(el.dataset.ref); if (!t) return;
+    var v = el.value.trim(), s = el.dataset.store;
+    if (v) t.storeNotes[s] = v; else delete t.storeNotes[s];
+    if (el.dataset.ref !== 'draft') { saveTemplate(t.name, t); save(); }
+  },
+  importFile: function (el) {
+    var f = el.files && el.files[0]; if (!f) return;
+    var reader = new FileReader();
+    reader.onload = function () { importFromText(String(reader.result)); el.value = ''; };
+    reader.onerror = function () { setBackupMsg('Could not read that file.', true); };
+    reader.readAsText(f);
+  }
+};
+var inputs = {
+  draftName: function (el) { onNameInput(el.value); },
+  draftQty: function (el) { draft.quantity = el.value; },
+  draftNote: function (el) { draft.note = el.value; }
+};
+
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]');
+  if (!el || el.disabled) return;
+  var fn = actions[el.dataset.act];
+  if (fn) fn(el, e);
+});
+document.addEventListener('change', function (e) {
+  var el = e.target.closest('[data-change]');
+  if (!el) return;
+  var fn = changes[el.dataset.change];
+  if (fn) fn(el, e);
+});
+document.addEventListener('input', function (e) {
+  var el = e.target.closest('[data-input]');
+  if (!el) return;
+  var fn = inputs[el.dataset.input];
+  if (fn) fn(el, e);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Enter' && e.target && e.target.dataset && e.target.dataset.enter) {
+    e.preventDefault();
+    var fn = actions[e.target.dataset.enter];
+    if (fn) fn(e.target, e);
+  } else if (e.key === 'Escape' && !$('tutorial').hidden) {
+    closeTutorial();
+  }
+});
+$('tutorial').addEventListener('click', function (e) { if (e.target === $('tutorial')) closeTutorial(); });
+(function () {
+  var tr = $('tutTrack'), raf = 0;
+  tr.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateTut); }, { passive: true });
+  var dots = '';
+  for (var i = 0; i < TUT_COUNT; i++) dots += '<button type="button" class="dot" data-act="tutGo" data-i="' + i + '" aria-label="Go to card ' + (i + 1) + '"></button>';
+  $('tutDots').innerHTML = dots;
+})();
+
+/* ---------- init ---------- */
+(function init() {
+  var hadData = false;
+  var raw = lsGet(STORE_KEY);
+  if (raw) {
+    try {
+      var parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.items) && Array.isArray(parsed.stores)) { data = parsed; hadData = true; }
+    } catch (e) {}
+  }
+  normalize();
+  var savedTab = lsGet(TAB_KEY);
+  if (savedTab === 'list' || savedTab === 'shop' || savedTab === 'setup') ui.tab = savedTab;
+  renderAddDynamic();
+  render();
+  if (!hadData && !lsGet(SEEN_KEY)) openTutorial();
+})();
+
+})();
+</script>
+</body>
+</html>
